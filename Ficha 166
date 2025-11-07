@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En Venta: Casa en Tlacolula de Matamoros</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        /* --- ENCABEZADO Y LOGO --- */
+        header {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        header img.logo {
+            max-width: 250px;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-style: italic;
+            color: #555;
+            margin: 0;
+        }
+
+        /* --- CUERPO PRINCIPAL --- */
+        main {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            main {
+                grid-template-columns: 3fr 2fr;
+            }
+        }
+
+        /* --- GALERÍA DE IMÁGENES --- */
+        .gallery {
+            width: 100%;
+        }
+        .gallery .main-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+        }
+        .gallery .thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .gallery .thumbnails img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid #ddd;
+            opacity: 0.7;
+            transition: opacity 0.2s, border-color 0.2s;
+        }
+        .gallery .thumbnails img:hover,
+        .gallery .thumbnails img.active {
+            opacity: 1;
+            border-color: #d90429; /* Color rojo del logo */
+        }
+        
+        /* --- DETALLES Y PRECIO --- */
+        .details h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            color: #2b2d42;
+        }
+        .details .location {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .details .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #d90429; /* Color rojo del logo */
+            margin-bottom: 20px;
+        }
+        .details .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #777;
+        }
+
+        /* --- RESUMEN EN ICONOS --- */
+        .summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        .summary .spec {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .summary .spec span {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .summary .spec .label {
+            font-size: 0.9rem;
+            color: #666;
+            display: block;
+        }
+        .summary .spec-icon {
+            font-size: 1.5rem;
+            color: #d90429;
+        }
+
+        /* --- SECCIÓN DE PESTAÑAS --- */
+        .info-section {
+            grid-column: 1 / -1; /* Ocupa ambas columnas */
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+        }
+        .tab-button {
+            padding: 12px 20px;
+            border: none;
+            background-color: transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+        .tab-button:hover {
+            color: #000;
+        }
+        .tab-button.active {
+            color: #d90429;
+            border-bottom-color: #d90429;
+        }
+        .tab-content {
+            padding: 20px;
+            display: none;
+            line-height: 1.6;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-content h3 {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            color: #d90429;
+        }
+        .tab-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .tab-content li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+        }
+        .tab-content li::before {
+            content: '✔️';
+            position: absolute;
+            left: 0;
+            color: #d90429;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MAPA RESPONSIVE --- */
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            border-radius: 8px;
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        /* --- PIE DE PÁGINA / CONTACTO --- */
+        footer {
+            background-color: #2b2d42;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        footer h2 {
+            margin: 0 0 20px 0;
+        }
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer p {
+            margin: 10px 0;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+        .social-icons {
+            margin-top: 20px;
+        }
+        .social-icons img {
+            width: 32px;
+            margin: 0 8px;
+            filter: invert(1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+           <img src="logo-enlace-inmobiliario.png" alt="Enlace Inmobiliario Express" class="logo">
+            <p>Tu Asesor Inmobiliario desde 1984.</p>
+        </header>
+
+        <main>
+            <div class="gallery">
+                <div class="main-image">
+                    <img src="[FOTO-FACHADA.jpg]" alt="Fachada de la casa en Tlacolula" id="mainImage">
+                </div>
+                <div class="thumbnails">
+                    <img src="[FOTO-FACHADA.jpg]" alt="Vista fachada" class="active" onclick="changeImage(this)">
+                    <img src="[FOTO-PLANO.jpg]" alt="Plano arquitectónico" onclick="changeImage(this)">
+                    </div>
+            </div>
+
+            <div class="details">
+                <h1>Casa de un nivel en Tlacolula de Matamoros</h1>
+                <p class="location">Sección Séptima, Tlacolula de Matamoros, Oaxaca</p>
+                <p class="price">$685,000.00 <span>MXN (Contado)</span></p>
+
+                <div class="summary">
+                    <div class="spec">
+                        <span class="spec-icon">🛏️</span>
+                        <div>
+                            <span class="label">Recámaras</span>
+                            <strong>2</strong>
+                        </div>
+                    </div>
+                    <div class="spec">
+                        <span class="spec-icon">🛁</span>
+                        <div>
+                            <span class="label">Baños</span>
+                            <strong>1 Completo</strong>
+                        </div>
+                    </div>
+                    <div class="spec">
+                        <span class="spec-icon">📐</span>
+                        <div>
+                            <span class="label">Construcción</span>
+                            <strong>45.15 m²</strong>
+                        </div>
+                    </div>
+                    <div class="spec">
+                        <span class="spec-icon">🏞️</span>
+                        <div>
+                            <span class="label">Terreno</span>
+                            <strong>74.44 m²</strong>
+                        </div>
+                    </div>
+                    <div class="spec">
+                        <span class="spec-icon">🚗</span>
+                        <div>
+                            <span class="label">Cochera</span>
+                            <strong>1 Vehículo</strong>
+                        </div>
+                    </div>
+                    <div class="spec">
+                        <span class="spec-icon">📜</span>
+                        <div>
+                            <span class="label">Régimen</span>
+                            <strong>Prop. Privada</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="tabs">
+                    <button class="tab-button active" onclick="openTab(event, 'Descripcion')">Descripción</button>
+                    <button class="tab-button" onclick="openTab(event, 'Ubicacion')">Ubicación y Servicios</button>
+                    <button class="tab-button" onclick="openTab(event, 'Mapa')">Mapa</button>
+                </div>
+
+                <div id="Descripcion" class="tab-content active">
+                    <h3>Construcción Moderna de un Nivel</h3>
+                    <p>La casa consta de la siguiente distribución:</p>
+                    <ul>
+                        <li>Estancia - Comedor</li>
+                        <li>Cocina</li>
+                        <li>2 Recámaras</li>
+                        <li>1 Baño completo</li>
+                        <li>Vestíbulo</li>
+                        <li>Patio de servicio (con lavadero)</li>
+                        <li>Área de jardín</li>
+                        <li>Cochera para un vehículo</li>
+                    </ul>
+                    <h3>Detalles Adicionales</h3>
+                    <ul>
+                        <li><strong>Régimen:</strong> Propiedad Privada</li>
+                        <li><strong>Uso de Suelo:</strong> Habitacional</li>
+                    </ul>
+                </div>
+
+                <div id="Ubicacion" class="tab-content">
+                    <h3>Servicios y Accesos</h3>
+                    <ul>
+                        <li>Red de agua potable</li>
+                        <li>Red eléctrica</li>
+                        <li>Alumbrado público</li>
+                        <li>Acceso principal por: Calle Adalberto J. Acebedo</li>
+                    </ul>
+                    <h3>Atractivos de la Zona</h3>
+                    <p>Cerca de la propiedad encontrarás:</p>
+                    <ul>
+                        <li>Primaria Mariano Matamoros</li>
+                        <li>Clínica de Especialidades del Valle</li>
+                        <li>Comisión Federal de Electricidad (CFE)</li>
+                        <li>Polideportivo</li>
+                        <li>Telebachillerato Comunitario N°034</li>
+                        <li>Gasolinera, tiendas Comex, misceláneas, comedores e iglesias.</li>
+                    </ul>
+                </div>
+
+                <div id="Mapa" class="tab-content">
+                    <h3>Ubicación Precisa</h3>
+                    <p>Coordenadas: 16°57'42.0"N 96°28'10.0"W</p>
+                    <div class="map-container">
+                        <iframe src="https://maps.google.com/maps?q=16.961667,-96.469444&hl=es&z=17&amp;output=embed" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <h2>¿Interesado? ¡Contáctanos!</h2>
+            <p>
+                <strong>Teléfono:</strong> <a href="tel:9511449294">(951) 144 92 94</a><br>
+                <strong>Oficina:</strong> Av. Carlos Gracida No. 31 (a media cuadra de SEMOVI) [cite: 1]<br>
+                <strong>Sitio Web:</strong> <a href="http://www.enlaceoaxaca.com" target="_blank">www.enlaceoaxaca.com</a>
+            </p>
+            <div class="social-icons">
+                <a href="https://facebook.com/InmobiliarioEx" target="_blank"><img src="[ICONO-FACEBOOK.png]" alt="Facebook"></a>
+                <a href="https://twitter.com/InmobiliarioEx" target="_blank"><img src="[ICONO-TWITTER.png]" alt="Twitter"></a>
+                <a href="https://youtube.com/InmobiliarioEx" target="_blank"><img src="[ICONO-YOUTUBE.png]" alt="YouTube"></a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- Función para la Galería de Imágenes ---
+        function changeImage(thumbnail) {
+            // Obtener la imagen principal
+            var mainImage = document.getElementById('mainImage');
+            // Cambiar la fuente de la imagen principal a la fuente de la miniatura clicada
+            mainImage.src = thumbnail.src;
+
+            // Manejar la clase 'active' para el borde rojo
+            var thumbnails = document.querySelectorAll('.thumbnails img');
+            thumbnails.forEach(function(img) {
+                img.classList.remove('active');
+            });
+            thumbnail.classList.add('active');
+        }
+
+        // --- Función para las Pestañas ---
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+
+            // Ocultar todo el contenido de las pestañas
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            // Quitar la clase "active" de todos los botones
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            // Mostrar la pestaña actual y añadir la clase "active" al botón
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Mostrar la primera pestaña por defecto al cargar
+        document.getElementById("Descripcion").style.display = "block";
+    </script>
+
+</body>
+</html>
